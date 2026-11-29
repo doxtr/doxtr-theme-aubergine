@@ -1,0 +1,154 @@
+"""Aubergine brand theme specification and multi-renderer orchestrator for Doxtr."""
+
+from __future__ import annotations
+
+from typing import Any
+
+from doxtr_theme_core import (
+    BrandConfig,
+    ColorPalette,
+    FontSpec,
+    ThemeSpec,
+    register_brand_theme,
+    setup_brand_theme,
+)
+
+__version__ = "0.1.0"
+
+# Canonical Aubergine brand color constants (black / blue / orange / violet)
+BLACK = "#111318"
+BLUE = "#1D4ED8"
+ORANGE = "#C2410C"
+ORANGE_VIBRANT = "#EA580C"
+VIOLET = "#5B21B6"
+AUBERGINE = "#772953"
+DARK_AUBERGINE = "#2C001E"
+LIGHT_AUBERGINE = "#77216F"
+WARM_GREY = "#AEA79F"
+
+AUBERGINE_LIGHT_PALETTE = ColorPalette(
+    primary=VIOLET,
+    secondary=BLUE,
+    accent=ORANGE,
+    info=BLUE,
+    success="#15803D",
+    warning="#B45309",
+    danger="#B91C1C",
+    page="#FFFFFF",
+    text=BLACK,
+    text_muted="#3F3A4D",
+    surface="#FAF8FC",
+    surface_alt="#F2ECF9",
+    border="#D5CBE3",
+    extra={
+        "black": BLACK,
+        "blue": BLUE,
+        "orange": ORANGE_VIBRANT,
+        "violet": VIOLET,
+        "aubergine": AUBERGINE,
+        "dark_aubergine": DARK_AUBERGINE,
+        "light_aubergine": LIGHT_AUBERGINE,
+        "warm_grey": WARM_GREY,
+    },
+)
+
+AUBERGINE_DARK_PALETTE = ColorPalette(
+    primary="#C4B5FD",
+    secondary="#60A5FA",
+    accent="#FB923C",
+    info="#60A5FA",
+    success="#4ADE80",
+    warning="#FBBF24",
+    danger="#F87171",
+    page="#111015",
+    text="#F3F1F8",
+    text_muted="#B6AFC7",
+    surface="#1A1721",
+    surface_alt="#241F2E",
+    border="#362F45",
+    extra={
+        "black": "#111015",
+        "blue": "#60A5FA",
+        "orange": "#FB923C",
+        "violet": "#C4B5FD",
+        "aubergine": "#C084FC",
+        "dark_aubergine": "#1A1120",
+        "light_aubergine": "#D8B4FE",
+        "warm_grey": "#A8A0B2",
+    },
+)
+
+AUBERGINE_FONTS = FontSpec(
+    main_font="Ubuntu",
+    main_font_options=(
+        "UprightFont={Ubuntu Light}, "
+        "BoldFont={Ubuntu Medium}, "
+        "ItalicFont={Ubuntu Light Italic}, "
+        "BoldItalicFont={Ubuntu Medium Italic}"
+    ),
+    sans_font="Ubuntu",
+    sans_font_options="",
+    mono_font="Ubuntu Mono",
+    mono_font_options="Scale=1.08",
+    main_font_size="11pt",
+    css_body_stack="'Ubuntu Sans', 'Ubuntu', system-ui, -apple-system, 'Segoe UI', sans-serif",
+    css_heading_stack="'Ubuntu Sans', 'Ubuntu', system-ui, -apple-system, 'Segoe UI', sans-serif",
+    css_mono_stack="'Ubuntu Sans Mono', 'Ubuntu Mono', ui-monospace, 'Cascadia Mono', monospace",
+)
+
+AUBERGINE_BRANDING = BrandConfig(
+    name="aubergine",
+    display_name="Doxtr Aubergine",
+    tagline="Modern technical documentation in black, cobalt blue, warm orange, and aubergine violet.",
+    footer_text="Styled with Doxtr Aubergine",
+)
+
+AUBERGINE_AI_GUIDANCE = """- **Aubergine Hierarchy**: Reserve **violet** (`dd:primary`) for primary structural headers and active navigation, **cobalt blue** (`dd:secondary` / `dd:info`) for links and informational callouts, **orange** (`dd:accent`) sparingly for highlights/badges, and **deep black** (`dd:text`) on light pages (or `#F3F1F8` on dark `#111015`) for comfortable reading.
+- **Typography**: Pair Ubuntu Sans headings with crisp Ubuntu body copy and Ubuntu Mono code blocks; avoid overriding font families inline unless illustrating a monospace token.
+- **Dark Mode Consistency**: Always author custom diagrams in both light (`name.drawio`) and dark (`name_dark.drawio`) variants so dark HTML & dark PDF builds remain crisp against `#111015` / `#1A1721` surfaces.
+"""
+
+AUBERGINE_THEME_SPEC = ThemeSpec(
+    name="aubergine",
+    light=AUBERGINE_LIGHT_PALETTE,
+    dark=AUBERGINE_DARK_PALETTE,
+    dark_strategy="auto",
+    fonts=AUBERGINE_FONTS,
+    branding=AUBERGINE_BRANDING,
+    ai_guidance=AUBERGINE_AI_GUIDANCE,
+)
+
+register_brand_theme(AUBERGINE_THEME_SPEC)
+
+
+def setup(app: Any) -> dict[str, Any]:
+    """Sphinx entry point: load Aubergine brand spec + available HTML/PDF renderers."""
+    register_brand_theme(AUBERGINE_THEME_SPEC)
+    resolved = setup_brand_theme(app, "aubergine")
+    return {
+        "version": __version__,
+        "parallel_read_safe": True,
+        "parallel_write_safe": True,
+        "resolved_renderers": resolved,
+    }
+
+
+__all__ = [
+    "__version__",
+    "BLACK",
+    "BLUE",
+    "ORANGE",
+    "ORANGE_VIBRANT",
+    "VIOLET",
+    "AUBERGINE",
+    "DARK_AUBERGINE",
+    "LIGHT_AUBERGINE",
+    "WARM_GREY",
+    "AUBERGINE_LIGHT_PALETTE",
+    "AUBERGINE_DARK_PALETTE",
+    "AUBERGINE_FONTS",
+    "AUBERGINE_BRANDING",
+    "AUBERGINE_AI_GUIDANCE",
+    "AUBERGINE_THEME_SPEC",
+    "setup",
+]
