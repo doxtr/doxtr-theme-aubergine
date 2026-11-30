@@ -13,7 +13,7 @@ from doxtr_theme_core import (
     setup_brand_theme,
 )
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 # Canonical Aubergine brand color constants (black / blue / orange / violet)
 BLACK = "#111318"
