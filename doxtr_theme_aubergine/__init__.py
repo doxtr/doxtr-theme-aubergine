@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Any
 
 from doxtr_theme_core import (
@@ -13,7 +14,10 @@ from doxtr_theme_core import (
     setup_brand_theme,
 )
 
-__version__ = "0.1.3"
+__version__ = "0.1.4"
+
+PACKAGE_DIR = Path(__file__).resolve().parent
+FONTS_DIR = PACKAGE_DIR / "fonts"
 
 # Canonical Aubergine brand color constants (black / blue / orange / violet)
 BLACK = "#111318"
@@ -81,20 +85,48 @@ AUBERGINE_DARK_PALETTE = ColorPalette(
 AUBERGINE_FONTS = FontSpec(
     main_font="Ubuntu",
     main_font_options=(
-        "UprightFont={Ubuntu Light}, "
-        "BoldFont={Ubuntu Medium}, "
-        "ItalicFont={Ubuntu Light Italic}, "
-        "BoldItalicFont={Ubuntu Medium Italic}"
+        "UprightFont=Ubuntu-Light.ttf, "
+        "BoldFont=Ubuntu-Medium.ttf, "
+        "ItalicFont=Ubuntu-LightItalic.ttf, "
+        "BoldItalicFont=Ubuntu-MediumItalic.ttf"
     ),
     sans_font="Ubuntu",
     sans_font_options="",
     mono_font="Ubuntu Mono",
     mono_font_options="Scale=1.08",
     main_font_size="11pt",
-    css_body_stack="'Ubuntu Sans', 'Ubuntu', system-ui, -apple-system, 'Segoe UI', sans-serif",
-    css_heading_stack="'Ubuntu Sans', 'Ubuntu', system-ui, -apple-system, 'Segoe UI', sans-serif",
-    css_mono_stack="'Ubuntu Sans Mono', 'Ubuntu Mono', ui-monospace, 'Cascadia Mono', monospace",
+    css_body_stack="'Ubuntu', 'Ubuntu Sans', system-ui, -apple-system, 'Segoe UI', sans-serif",
+    css_heading_stack="'Ubuntu', 'Ubuntu Sans', system-ui, -apple-system, 'Segoe UI', sans-serif",
+    css_mono_stack="'Ubuntu Mono', 'Ubuntu Sans Mono', ui-monospace, 'Cascadia Mono', monospace",
+    fonts_dirs=(str(FONTS_DIR),),
+    registered_families={
+        "Ubuntu": {
+            "dir": str(FONTS_DIR),
+            "upright": "Ubuntu-Regular.ttf",
+            "bold": "Ubuntu-Bold.ttf",
+            "italic": "Ubuntu-Italic.ttf",
+            "bold_italic": "Ubuntu-BoldItalic.ttf",
+            "extra_faces": [
+                {"file": "Ubuntu-Light.ttf", "weight": 300, "style": "normal"},
+                {"file": "Ubuntu-LightItalic.ttf", "weight": 300, "style": "italic"},
+                {"file": "Ubuntu-Medium.ttf", "weight": 500, "style": "normal"},
+                {"file": "Ubuntu-MediumItalic.ttf", "weight": 500, "style": "italic"},
+            ],
+        },
+        "Ubuntu Mono": {
+            "dir": str(FONTS_DIR),
+            "upright": "UbuntuMono-Regular.ttf",
+            "bold": "UbuntuMono-Bold.ttf",
+            "italic": "UbuntuMono-Italic.ttf",
+            "bold_italic": "UbuntuMono-BoldItalic.ttf",
+            "options": "Scale=1.08",
+        },
+    },
 )
+
+AUBERGINE_EPUB_OPTIONS: dict[str, Any] = {
+    "embed_fonts": True,
+}
 
 AUBERGINE_BRANDING = BrandConfig(
     name="aubergine",
@@ -116,6 +148,7 @@ AUBERGINE_THEME_SPEC = ThemeSpec(
     fonts=AUBERGINE_FONTS,
     branding=AUBERGINE_BRANDING,
     ai_guidance=AUBERGINE_AI_GUIDANCE,
+    epub_options=AUBERGINE_EPUB_OPTIONS,
 )
 
 register_brand_theme(AUBERGINE_THEME_SPEC)
@@ -135,6 +168,8 @@ def setup(app: Any) -> dict[str, Any]:
 
 __all__ = [
     "__version__",
+    "PACKAGE_DIR",
+    "FONTS_DIR",
     "BLACK",
     "BLUE",
     "ORANGE",
@@ -147,6 +182,7 @@ __all__ = [
     "AUBERGINE_LIGHT_PALETTE",
     "AUBERGINE_DARK_PALETTE",
     "AUBERGINE_FONTS",
+    "AUBERGINE_EPUB_OPTIONS",
     "AUBERGINE_BRANDING",
     "AUBERGINE_AI_GUIDANCE",
     "AUBERGINE_THEME_SPEC",

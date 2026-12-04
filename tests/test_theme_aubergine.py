@@ -10,10 +10,21 @@ from sphinx.application import Sphinx
 
 from doxtr_theme_aubergine import (
     AUBERGINE_DARK_PALETTE,
+    AUBERGINE_EPUB_OPTIONS,
     AUBERGINE_LIGHT_PALETTE,
     AUBERGINE_THEME_SPEC,
+    FONTS_DIR,
 )
-from doxtr_theme_core import get_active_theme, get_ai_style_guidance, get_contrast_ratio
+from doxtr_theme_core import (
+    collect_font_files,
+    collect_theme_fonts,
+    find_unbundled_css_fonts,
+    generate_css_font_faces,
+    get_active_theme,
+    get_ai_style_guidance,
+    get_contrast_ratio,
+    validate_font_files,
+)
 
 
 def test_aubergine_palettes_meet_wcag_aa_contrast() -> None:
@@ -72,3 +83,56 @@ def test_aubergine_fallback_to_core_and_custom_user_renderer(tmp_path: Path, mon
     assert app2.config.doxtr_resolved_semantic_palette["accent"] == "#C2410C"
     assert app2.config.doxtr_theme_defaults["semantic_palette"]["primary"] == "#5B21B6"
     assert app2.config.doxtr_theme_defaults["globals"]["light"]["mono_font"] == "Ubuntu Mono"
+
+
+def test_aubergine_bundles_ubuntu_and_ubuntu_mono_fonts(monkeypatch) -> None:
+    from types import SimpleNamespace
+
+    assert (FONTS_DIR / "LICENCE.txt").is_file()
+    ttf_files = sorted(p.name for p in FONTS_DIR.glob("*.ttf"))
+    assert len(ttf_files) == 12
+    assert {
+        "Ubuntu-Light.ttf",
+        "Ubuntu-LightItalic.ttf",
+        "Ubuntu-Regular.ttf",
+        "Ubuntu-Italic.ttf",
+        "Ubuntu-Medium.ttf",
+        "Ubuntu-MediumItalic.ttf",
+        "Ubuntu-Bold.ttf",
+        "Ubuntu-BoldItalic.ttf",
+        "UbuntuMono-Regular.ttf",
+        "UbuntuMono-Italic.ttf",
+        "UbuntuMono-Bold.ttf",
+        "UbuntuMono-BoldItalic.ttf",
+    } == set(ttf_files)
+
+    # Also verify collection succeeds cleanly even when fonttools is absent (as in lean CI)
+    monkeypatch.setitem(sys.modules, "fontTools", None)
+    monkeypatch.setitem(sys.modules, "fontTools.ttLib", None)
+
+    cfg = SimpleNamespace(doxtr_fonts={})
+    reg = collect_theme_fonts(cfg, spec=AUBERGINE_THEME_SPEC)
+    assert [e["name"] for e in reg] == ["Ubuntu", "Ubuntu Mono"]
+    files = collect_font_files(reg)
+    assert len(files) == 12
+    assert all(Path(f).is_file() for f in files)
+    validate_font_files(reg)
+    assert find_unbundled_css_fonts(AUBERGINE_THEME_SPEC, reg) == []
+
+    font_faces = generate_css_font_faces(reg, url_prefix="fonts/")
+    for expected in (
+        "font-family: 'Ubuntu';",
+        "Ubuntu-Light.ttf",
+        "Ubuntu-Medium.ttf",
+        "Ubuntu-Regular.ttf",
+        "Ubuntu-Bold.ttf",
+        "font-weight: 300;",
+        "font-weight: 500;",
+        "font-family: 'Ubuntu Mono';",
+        "UbuntuMono-Regular.ttf",
+        "UbuntuMono-Bold.ttf",
+    ):
+        assert expected in font_faces
+
+    assert AUBERGINE_EPUB_OPTIONS["embed_fonts"] is True
+    assert AUBERGINE_THEME_SPEC.epub_options["embed_fonts"] is True
