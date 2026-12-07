@@ -1,4 +1,4 @@
-"""Aubergine brand theme specification and multi-renderer orchestrator for Doxtr."""
+"""Aubergine brand theme specification and multi-layout orchestrator for Doxtr."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from doxtr_theme_core import (
     setup_brand_theme,
 )
 
-__version__ = "0.1.5"
+__version__ = "0.2.0"
 
 PACKAGE_DIR = Path(__file__).resolve().parent
 FONTS_DIR = PACKAGE_DIR / "fonts"
@@ -124,8 +124,40 @@ AUBERGINE_FONTS = FontSpec(
     },
 )
 
+AUBERGINE_PDF_DEFAULTS: dict[str, Any] = {
+    "title_page": {
+        "page_color": "dd:dark_aubergine",
+        "title_color": "dd:#FFFFFF",
+        "subtitle_color": "dd:orange",
+        "author_color": "dd:#FFFFFF",
+        "date_color": "dd:warm_grey",
+        "release_version_color": "dd:orange",
+    },
+    "draft": {
+        "color": "#77295350",
+    },
+}
+
 AUBERGINE_EPUB_OPTIONS: dict[str, Any] = {
     "embed_fonts": True,
+    "cover_style": {
+        "light": {
+            "background_color": DARK_AUBERGINE,
+            "surface_color": LIGHT_AUBERGINE,
+            "accent_color": ORANGE_VIBRANT,
+            "title_color": "#FFFFFF",
+            "muted_color": WARM_GREY,
+            "subtitle": "Aubergine Edition",
+        },
+        "dark": {
+            "background_color": "#1A1120",
+            "surface_color": AUBERGINE,
+            "accent_color": "#FB923C",
+            "title_color": "#F3F1F8",
+            "muted_color": "#B6AFC7",
+            "subtitle": "Aubergine Edition",
+        },
+    },
 }
 
 AUBERGINE_BRANDING = BrandConfig(
@@ -142,10 +174,12 @@ AUBERGINE_AI_GUIDANCE = """- **Aubergine Hierarchy**: Reserve **violet** (`dd:pr
 
 AUBERGINE_THEME_SPEC = ThemeSpec(
     name="aubergine",
+    default_layout="atlas",
     light=AUBERGINE_LIGHT_PALETTE,
     dark=AUBERGINE_DARK_PALETTE,
     dark_strategy="auto",
     fonts=AUBERGINE_FONTS,
+    pdf_defaults=AUBERGINE_PDF_DEFAULTS,
     branding=AUBERGINE_BRANDING,
     ai_guidance=AUBERGINE_AI_GUIDANCE,
     epub_options=AUBERGINE_EPUB_OPTIONS,
@@ -155,14 +189,14 @@ register_brand_theme(AUBERGINE_THEME_SPEC)
 
 
 def setup(app: Any) -> dict[str, Any]:
-    """Sphinx entry point: load Aubergine brand spec + available HTML/PDF renderers."""
+    """Sphinx entry point: load Aubergine brand spec + configured HTML/PDF/EPUB layouts."""
     register_brand_theme(AUBERGINE_THEME_SPEC)
     resolved = setup_brand_theme(app, "aubergine")
     return {
         "version": __version__,
         "parallel_read_safe": True,
         "parallel_write_safe": True,
-        "resolved_renderers": resolved,
+        "resolved_layouts": resolved,
     }
 
 
@@ -182,6 +216,7 @@ __all__ = [
     "AUBERGINE_LIGHT_PALETTE",
     "AUBERGINE_DARK_PALETTE",
     "AUBERGINE_FONTS",
+    "AUBERGINE_PDF_DEFAULTS",
     "AUBERGINE_EPUB_OPTIONS",
     "AUBERGINE_BRANDING",
     "AUBERGINE_AI_GUIDANCE",

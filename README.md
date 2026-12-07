@@ -1,42 +1,34 @@
 # doxtr-theme-aubergine
 
-Central Aubergine corporate identity & theme specification built on `doxtr-theme-core`:
+Central Aubergine corporate identity & color/typography specification built on `doxtr-theme-core`:
 
 - **Palette (Light & Dark)**: Deep black ink, cobalt blue, burnt orange, and rich violet/aubergine with WCAG AA verified contrast.
-- **Typography**: Ubuntu / Ubuntu Sans / Ubuntu Mono across HTML, LaTeX/PDF, and EPUB renderers.
-- **Auto-loading & Fallback**: Automatically loads `doxtr-html-theme-aubergine`, `doxtr-pdf-theme-aubergine`, and `doxtr-epub-theme-aubergine` when installed (configurable via `doxtr_autoload_renderers = False` to fall back to `-core`), while letting custom `-user` HTML/PDF/EPUB renderers inherit Aubergine tokens seamlessly.
+- **Typography**: Ubuntu / Ubuntu Sans / Ubuntu Mono across HTML, LaTeX/PDF, and EPUB layouts.
+- **Two-Axis Layout Selection**: Defaults to the **Atlas** layouts (`doxtr-html-layout-atlas`, `doxtr-pdf-layout-atlas`, `doxtr-epub-layout-atlas`) when installed (configurable via `doxtr_layout = "core"` or `doxtr_autoload_layouts = False` to fall back to `layout-core`), while letting custom `-user` HTML/PDF/EPUB layouts inherit Aubergine tokens seamlessly.
 
 ## Loading Options
 
-- **HTML-only (no `extensions` needed, like `pydata_sphinx_theme`)**:
-  ```python
-  html_theme = "doxtr_aubergine"  # aliases: "doxtr_html_theme_aubergine", "aubergine"
-  ```
-- **EPUB-only (no `extensions` needed)**:
-  ```python
-  epub_theme = "doxtr_epub_aubergine"
-  ```
-- **Full Multi-Format Suite (HTML + PDF + EPUB)**:
+- **Recommended Suite (HTML + PDF + EPUB)**:
   ```python
   extensions = ["doxtr_theme_aubergine"]
   ```
-
-## Mixing & Matching Layout Themes per Format
-
-Override individual formats while keeping `doxtr_theme_aubergine`, or pair standalone packages per output format:
-
-```python
-# Aubergine palette everywhere; Core HTML layout + Aubergine PDF + Core EPUB
-extensions = ["doxtr_theme_aubergine"]
-html_theme = "doxtr_core"
-epub_theme = "doxtr_epub_core"
-```
-
-```python
-# PyData HTML + Aubergine PDF (third-party HTML stays completely untouched)
-extensions = ["doxtr_pdf_theme_aubergine"]
-html_theme = "pydata_sphinx_theme"
-```
+- **Aubergine Colors with Core Minimalist Layout**:
+  ```python
+  extensions = ["doxtr_theme_aubergine"]
+  doxtr_layout = "core"
+  ```
+- **Per-Format Layout Pairing**:
+  ```python
+  extensions = ["doxtr_theme_aubergine"]
+  html_theme = "doxtr_core"         # Core HTML layout styled with Aubergine colors
+  epub_theme = "doxtr_epub_core"    # Core EPUB layout styled with Aubergine colors
+  doxtr_pdf_layout = "atlas"        # Atlas PDF layout styled with Aubergine colors & cover
+  ```
+- **Third-Party HTML + Aubergine PDF (`pydata_sphinx_theme`)**:
+  ```python
+  extensions = ["doxtr_theme_aubergine"]
+  html_theme = "pydata_sphinx_theme"
+  ```
 
 ## Preview
 

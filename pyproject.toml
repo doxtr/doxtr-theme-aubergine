@@ -4,9 +4,9 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "doxtr-theme-aubergine"
-version = "0.1.5"
+version = "0.2.0"
 authors = [{ name = "Jens Frey" }]
-description = "Aubergine brand theme specification for Doxtr (black/blue/orange/violet light & dark palettes, Ubuntu typography, and multi-renderer orchestration)."
+description = "Aubergine brand theme specification for Doxtr (black/blue/orange/violet light & dark palettes, Ubuntu typography, and multi-layout orchestration)."
 readme = "README.md"
 requires-python = ">=3.10"
 classifiers = [
@@ -20,8 +20,20 @@ classifiers = [
     "Topic :: Documentation :: Sphinx",
 ]
 dependencies = [
-    "doxtr-theme-core>=0.5.2",
+    "doxtr-theme-core>=0.6.0",
     "Sphinx>=7.0",
+]
+
+[project.optional-dependencies]
+atlas = [
+    "doxtr-html-layout-atlas>=0.1.0",
+    "doxtr-pdf-layout-atlas>=0.1.0",
+    "doxtr-epub-layout-atlas>=0.1.0",
+]
+core = [
+    "doxtr-html-layout-core>=0.1.0",
+    "doxtr-pdf-layout-core>=0.1.0",
+    "doxtr-epub-layout-core>=0.1.0",
 ]
 
 [project.urls]
