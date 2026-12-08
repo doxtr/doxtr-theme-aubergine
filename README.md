@@ -32,7 +32,10 @@ Central Aubergine corporate identity & color/typography specification built on `
 
 ## Preview
 
-Rendered from [doxamples](https://github.com/doxtr/doxamples) with draft stamps enabled on PDF outputs.
+Rendered from [doxamples](https://github.com/doxtr/doxamples) with its default Atlas layouts across HTML, EPUB3, and light/dark PDFs.
+
+- **Live Browseable Showcase (HTML + Downloads):** https://doxtr.github.io/doxtr-theme-aubergine/
+  - Direct Downloads: [PDF Light](https://doxtr.github.io/doxtr-theme-aubergine/_static/downloads/doxamples-light.pdf) · [PDF Dark](https://doxtr.github.io/doxtr-theme-aubergine/_static/downloads/doxamples-dark.pdf) · [EPUB3 Adaptive](https://doxtr.github.io/doxtr-theme-aubergine/_static/downloads/doxamples.epub) · [EPUB3 Light](https://doxtr.github.io/doxtr-theme-aubergine/_static/downloads/doxamples-light.epub) · [EPUB3 Dark](https://doxtr.github.io/doxtr-theme-aubergine/_static/downloads/doxamples-dark.epub)
 
 | Light Mode | Dark Mode |
 | --- | --- |
